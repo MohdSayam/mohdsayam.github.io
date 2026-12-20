@@ -39,10 +39,9 @@ h3 span, .meta { font-size: .94em; color: var(--muted); font-weight: 500 }
 article h3 { justify-content: flex-start; gap: 0 .65em; font-size: 1.27em }
 article h3 span { font-size: .82em }
 article + article { margin-top: 1.15em }
-.problem { margin: .45em 0 .25em }
-.problem strong { display: block }
+.summary { margin: .45em 0 .25em }
 .skills strong { margin-right: .42em }
-.problem strong, li::marker { color: var(--accent) }
+li::marker { color: var(--accent) }
 ul { padding-left: 1.18em }
 li { margin-top: .24em; padding-left: .12em }
 @media screen {
@@ -60,16 +59,39 @@ li { margin-top: .24em; padding-left: .12em }
   header .links a:nth-child(-n+2) { flex-basis: 100% }
   .meta { display: block }
   .skills strong { display: block }
-  .problem { margin-top: .25em }
+  .summary { margin-top: .25em }
   li { margin-top: .48em }
 }
-@page { size: A4; margin: 13mm 16mm }
+@page { size: A4; margin: 15mm 17mm }
 @media print {
-  body { background: white; font-size: 10.5pt; line-height: 1.34 }
-  main { padding: 0 }
+  :root {
+    color-scheme: light;
+    --ink: #000;
+    --accent: #000;
+    --muted: #333;
+    --line: #777;
+    --page: #fff;
+    --bg: #fff;
+  }
+  body { font: 11pt/1.39 Arial, "Liberation Sans", sans-serif }
+  main { max-width: none; padding: 0 }
   nav { display: none }
-  h2 { margin: .94em 0 .43em }
-  article + article { margin-top: .95em }
-  .problem { margin-top: .35em }
-  li { margin-top: .17em }
+  header { text-align: center }
+  h1 { font-size: 23pt; letter-spacing: normal }
+  .role, header .links { justify-content: center }
+  .role { margin: 3pt 0; gap: 0; font-size: 12pt; font-weight: bold }
+  .role span { border-left: 1px solid var(--line); margin-left: 9pt; padding-left: 9pt; font-size: 11pt; font-weight: normal }
+  .links { font-size: 10.5pt; gap: 12pt; font-weight: normal }
+  header .links { margin-top: 3pt }
+  a { text-decoration-thickness: .5pt; text-underline-offset: 1.5pt }
+  h2 { font-size: 12pt; text-transform: uppercase; margin: 12pt 0 6pt; padding-bottom: 2pt; border-width: .65pt }
+  h3, article h3 { font-size: 12pt; margin: 0; gap: 8pt }
+  h3 span, article h3 span { font-weight: normal; font-size: 11pt }
+  .meta { font-size: 10.5pt; font-weight: normal; margin-top: 1pt }
+  article { break-inside: avoid }
+  article + article { margin-top: 12pt }
+  .summary { margin: 4pt 0 0 }
+  ul { padding-left: 14pt }
+  li { padding-left: 2pt; margin-top: 3pt }
+  .skills strong { display: inline-block; width: 105pt; margin-right: 0 }
 }

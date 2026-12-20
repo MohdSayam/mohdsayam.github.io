@@ -35,22 +35,22 @@
 <h3>CareerBridge <span>Campus placement portal</span></h3>
 <div class="meta"><span>Solo academic project · Grade S</span>
 <div class="links"><a href="https://frontend-zeta-opal-iuysvy4bmk.vercel.app/">Live demo</a><a href="https://github.com/MohdSayam/CareerBridge">Source code</a></div></div>
-<p class="problem"><strong>Challenge</strong> How can students, recruiters and placement staff track the same application when each needs different information and controls?</p>
+<p class="summary">Built a shared portal where students track applications, recruiters shortlist candidates and placement staff monitor offers.</p>
 <ul>
-<li>Built three Vue.js dashboards on a shared Flask API and PostgreSQL database. Students track status, recruiters shortlist applicants, and placement staff monitor offers.</li>
-<li>Used Celery and Redis to run interview reminders, monthly reports and application exports in the background so users can keep working while reports run.</li>
-<li>Extended the project after grading with live video interviews so students and recruiters can meet inside the portal.</li>
+<li>Connected three role-specific Vue.js dashboards to a Flask REST API and a shared PostgreSQL database so each group can follow the same application from submission to offer.</li>
+<li>Used Celery and Redis to send interview reminders, generate monthly reports and export application records in the background.</li>
+<li>Added live video interviews so students and recruiters can meet directly in the portal.</li>
 </ul>
 </article>
 <article>
-<h3>PetStuff <span>Pet supplies store</span></h3>
+<h3>PetStuff <span>Multi-vendor marketplace for pet supplies</span></h3>
 <div class="meta"><span>Solo personal project</span>
 <div class="links"><a href="https://petstuff-a-pet-stuff-fullstack-ecom.vercel.app/">Live demo</a><a href="https://youtu.be/V12FLbvmKPc">Video</a><a href="https://github.com/MohdSayam/petstuff---a-pet-stuff-fullstack-ecommerce--">Source code</a></div></div>
-<p class="problem"><strong>Challenge</strong> If one item sells out during checkout, how can the store cancel the order without reducing stock for the rest of the cart?</p>
+<p class="summary">Pet owners can search across stores in one place. Each seller has a separate dashboard to manage products, inventory and orders.</p>
 <ul>
-<li>Built a React storefront with product filters and a persistent cart, plus a separate dashboard for store managers.</li>
-<li>Implemented checkout in Node.js and Express. A single MongoDB transaction checks stock, deducts quantities and creates the order. If any item is unavailable, all deductions roll back.</li>
-<li>Charted monthly sales and inventory levels with Recharts so managers can spot products running low or out of stock.</li>
+<li>Built a React storefront with keyword search and filters for pet type, category and price. Saved carts in local storage so shoppers can return without losing their selections.</li>
+<li>Implemented checkout in Node.js and Express using a MongoDB transaction. If any item is unavailable, the order fails and all stock deductions roll back.</li>
+<li>Used MongoDB aggregation and Recharts to display monthly sales by store and flag products with five or fewer units in stock.</li>
 </ul>
 </article>
 </section>
