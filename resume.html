@@ -3,48 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mohd Sayam’s full-stack developer résumé. Explore CareerBridge and PetStuff, technical skills and education at IIT Madras.">
 <title>Mohd Sayam | Full-Stack Developer | Résumé</title>
 <link rel="icon" href="assets/mark.svg">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="resume.css">
 </head>
 <body>
-<nav><a href="index.html">← Portfolio</a><a href="Mohd-Sayam-Resume.pdf" download>Download PDF ↓</a></nav>
+<nav aria-label="Résumé navigation"><a href="index.html">← Portfolio</a><a href="Mohd-Sayam-Resume.pdf" download>Download PDF ↓</a></nav>
 <main>
 <header>
 <h1>Mohd Sayam</h1>
-<p class="role">Full-Stack Developer</p>
+<p class="role">Full-Stack Developer <span>Seeking an internship</span></p>
 <p>Najibabad, Uttar Pradesh, India · Open to relocation · Available within 15 days</p>
-<p class="links"><a href="mailto:sayamansari78300@gmail.com">sayamansari78300@gmail.com</a> <a href="https://github.com/MohdSayam">github.com/MohdSayam</a> <a href="https://www.linkedin.com/in/mohd-sayam-b29106322/">LinkedIn profile</a></p>
+<p class="links">
+<a href="https://mohdsayam.github.io/">mohdsayam.github.io</a>
+<a href="mailto:sayamansari78300@gmail.com">sayamansari78300@gmail.com</a>
+<a href="https://github.com/MohdSayam">GitHub</a>
+<a href="https://www.linkedin.com/in/mohd-sayam-b29106322/">LinkedIn</a>
+</p>
 </header>
 <section>
 <h2>Education</h2>
 <h3>IIT Madras <span>2024 – Present</span></h3>
-<p>BS in Data Science and Applications · Expected 2028 · CGPA 8.03/10</p>
-<p>BSc milestone expected in 2027 · <a href="https://drive.google.com/file/d/1LQrbqoFW3RecD3dxfcMa9It8DMFFH0Q_/view">Diploma in Programming completed</a></p>
-</section>
-<section>
-<h2>Technical skills</h2>
-<p><strong>Languages</strong> &nbsp; Python, JavaScript, SQL, HTML, CSS</p>
-<p><strong>Frameworks and libraries</strong> &nbsp; Flask, Vue.js, React, Node.js, Express, Tailwind CSS</p>
-<p><strong>Databases and tools</strong> &nbsp; PostgreSQL, MongoDB, Redis, Celery, Git, GitHub, Docker, Postman</p>
+<p>Data Science and Applications · BSc expected 2027 · BS expected 2028 · <strong>CGPA 8.03/10</strong></p>
+<p><a href="https://drive.google.com/file/d/1LQrbqoFW3RecD3dxfcMa9It8DMFFH0Q_/view">Diploma in Programming</a> · Completed</p>
 </section>
 <section>
 <h2>Selected projects</h2>
-<h3>CareerBridge · Campus placement portal <span><a href="https://github.com/MohdSayam/CareerBridge">GitHub</a> · <a href="https://frontend-zeta-opal-iuysvy4bmk.vercel.app/">Live demo</a></span></h3>
-<p class="meta">Individual academic project, grade S · Flask, Vue.js, PostgreSQL, Redis, Celery, Docker</p>
+<article>
+<h3>CareerBridge <span>Campus placement portal</span></h3>
+<div class="meta"><span>Solo academic project · Grade S</span>
+<div class="links"><a href="https://frontend-zeta-opal-iuysvy4bmk.vercel.app/">Live demo</a><a href="https://github.com/MohdSayam/CareerBridge">Source code</a></div></div>
+<p class="problem"><strong>Challenge</strong> How can students, recruiters and placement staff track the same application when each needs different information and controls?</p>
 <ul>
-<li>Built dashboards for students, companies and administrators to manage job listings, applications, shortlists and placement offers.</li>
-<li>Implemented background tasks for interview reminders, monthly reports and application exports using Celery and Redis.</li>
-<li>Extended the project after grading with a redesigned interface and live video interviews.</li>
+<li>Built three Vue.js dashboards on a shared Flask API and PostgreSQL database. Students track status, recruiters shortlist applicants, and placement staff monitor offers.</li>
+<li>Used Celery and Redis to run interview reminders, monthly reports and application exports in the background so users can keep working while reports run.</li>
+<li>Extended the project after grading with live video interviews so students and recruiters can meet inside the portal.</li>
 </ul>
-<h3>PetStuff · E-commerce platform <span><a href="https://github.com/MohdSayam/petstuff---a-pet-stuff-fullstack-ecommerce--">GitHub</a> · <a href="https://petstuff-a-pet-stuff-fullstack-ecom.vercel.app/">Live demo</a></span></h3>
-<p class="meta">Individual personal project · React, Node.js, Express, MongoDB, Tailwind CSS</p>
+</article>
+<article>
+<h3>PetStuff <span>Pet supplies store</span></h3>
+<div class="meta"><span>Solo personal project</span>
+<div class="links"><a href="https://petstuff-a-pet-stuff-fullstack-ecom.vercel.app/">Live demo</a><a href="https://youtu.be/V12FLbvmKPc">Video</a><a href="https://github.com/MohdSayam/petstuff---a-pet-stuff-fullstack-ecommerce--">Source code</a></div></div>
+<p class="problem"><strong>Challenge</strong> If one item sells out during checkout, how can the store cancel the order without reducing stock for the rest of the cart?</p>
 <ul>
-<li>Built a searchable product catalog, persistent shopping cart and role-based store dashboard.</li>
-<li>Grouped order creation and stock deductions in a MongoDB transaction so failed orders can roll back inventory changes.</li>
-<li>Visualized monthly revenue and inventory levels with Recharts to help store managers identify products running low.</li>
+<li>Built a React storefront with product filters and a persistent cart, plus a separate dashboard for store managers.</li>
+<li>Implemented checkout in Node.js and Express. A single MongoDB transaction checks stock, deducts quantities and creates the order. If any item is unavailable, all deductions roll back.</li>
+<li>Charted monthly sales and inventory levels with Recharts so managers can spot products running low or out of stock.</li>
 </ul>
+</article>
+</section>
+<section class="skills">
+<h2>Technical skills</h2>
+<p><strong>Languages</strong> Python, JavaScript, SQL, HTML, CSS</p>
+<p><strong>Web development</strong> Flask, Vue.js, React, Node.js, Express, Tailwind CSS, REST APIs</p>
+<p><strong>Data and tools</strong> PostgreSQL, MongoDB, Redis, Celery, Git, GitHub, Docker, Postman</p>
 </section>
 <section>
 <h2>Certificates</h2>

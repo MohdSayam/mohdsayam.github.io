@@ -1,33 +1,75 @@
-@font-face{font-family:DM;src:url(assets/fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-*{box-sizing:border-box}
-body{font:16px/1.48 DM,Arial,sans-serif;color:#192722;background:#f6f7f4;margin:0}
-main,nav{max-width:850px;margin:auto;padding:clamp(20px,5vw,52px)}
-nav,h3,.links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
-nav{padding-block:14px;font-weight:700}
-nav a{padding-block:12px}
-main{background:white}
-a{color:#006454;text-underline-offset:2px}
-h1,h3,p,ul{margin:0}
-h1{font-size:2.4em;letter-spacing:-.05em;line-height:1.1}
-.role{font-size:1.25em;color:#006454;font-weight:650;margin:.2em 0 .45em}
-.links{justify-content:flex-start;margin-top:.35em}
-h2{font-size:1.04em;text-transform:uppercase;letter-spacing:.08em;color:#005b4d;border-bottom:1px solid #a6c4bd;padding-bottom:.24em;margin:1.35em 0 .55em}
-h3{font-size:1.11em;line-height:1.4;margin-bottom:.18em}
-span,.meta{font-size:.92em;color:#384842;font-weight:500}
-ul{padding-left:1.2em;margin:.35em 0 .8em}
-li{padding-left:.15em;margin:.16em 0}
-@page{size:A4;margin:14mm 16mm}
-@media screen{
-  :root{color-scheme:light dark}
-  :root[data-theme=dark]{color-scheme:dark}
-  :root[data-theme=light]{color-scheme:light}
-  body{background:light-dark(#f6f7f4,#101715);color:light-dark(#192722,#edf5ee)}
-  main{background:light-dark(white,#1c2926)}
-  a,h2,.role{color:light-dark(#006454,#83dfc2)}
-  span,.meta{color:light-dark(#384842,#bfd2ca)}
+@font-face {
+  font-family: DM;
+  src: url(assets/fonts/dm-sans.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
 }
-@media print{
-body{background:white;font-size:10.25pt;line-height:1.4}
-main{padding:0}
-nav{display:none}
+* { box-sizing: border-box }
+:root {
+  --ink: #16231e;
+  --accent: #006454;
+  --muted: #394e47;
+  --line: #a6c4bd;
+  --page: white;
+  --bg: #f6f7f4;
+}
+body { margin: 0; font: 16px/1.5 DM, Arial, sans-serif; color: var(--ink); background: var(--bg) }
+main, nav { max-width: 860px; margin: auto; padding: clamp(20px,5vw,52px) }
+nav, .meta, .links, .role, h3 {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 4px 16px;
+}
+nav { padding-block: 10px; font-weight: 700 }
+nav a { padding-block: 12px }
+main { background: var(--page) }
+a { color: var(--accent); text-underline-offset: .16em }
+a:hover { text-decoration-thickness: 2px }
+h1, h3, p, ul { margin: 0 }
+h1 { font-size: 2.35em; letter-spacing: -.045em; line-height: 1.08 }
+.role { font-size: 1.23em; color: var(--accent); font-weight: 680; margin: .2em 0 .35em }
+.role span { font-size: .8em; font-weight: 550 }
+.links { justify-content: flex-start; font-weight: 600; gap: .35em 1.25em }
+header .links { margin-top: .4em }
+h2 {
+  color: var(--accent); font-size: 1.18em; line-height: 1.25;
+  border-bottom: 1px solid var(--line); padding-bottom: .23em; margin: 1.35em 0 .55em;
+}
+h3 { font-size: 1.1em; line-height: 1.3; margin-bottom: .15em }
+h3 span, .meta { font-size: .94em; color: var(--muted); font-weight: 500 }
+article h3 { justify-content: flex-start; gap: 0 .65em; font-size: 1.27em }
+article h3 span { font-size: .82em }
+article + article { margin-top: 1.15em }
+.problem { margin: .45em 0 .25em }
+.problem strong { display: block }
+.skills strong { margin-right: .42em }
+.problem strong, li::marker { color: var(--accent) }
+ul { padding-left: 1.18em }
+li { margin-top: .24em; padding-left: .12em }
+@media screen {
+  :root { color-scheme: light dark; --bg: light-dark(#f6f7f4,#101715); --page: light-dark(#fff,#1c2926);
+    --ink: light-dark(#16231e,#edf5ee); --accent: light-dark(#006454,#83dfc2);
+    --muted: light-dark(#394e47,#bfd2ca); --line: light-dark(#a6c4bd,#4b635b) }
+  :root[data-theme=dark] { color-scheme: dark }
+  :root[data-theme=light] { color-scheme: light }
+  article + article { border-top: 1px solid var(--line); padding-top: 1.25em }
+  section > p + p { margin-top: .38em }
+}
+@media screen and (max-width: 580px) {
+  .role, article h3 { display: grid; gap: .1em }
+  .links a { padding-block: .45em }
+  header .links a:nth-child(-n+2) { flex-basis: 100% }
+  .meta { display: block }
+  .skills strong { display: block }
+  .problem { margin-top: .25em }
+  li { margin-top: .48em }
+}
+@page { size: A4; margin: 13mm 16mm }
+@media print {
+  body { background: white; font-size: 10.5pt; line-height: 1.34 }
+  main { padding: 0 }
+  nav { display: none }
+  h2 { margin: .94em 0 .43em }
+  article + article { margin-top: .95em }
+  .problem { margin-top: .35em }
+  li { margin-top: .17em }
 }
