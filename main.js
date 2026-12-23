@@ -2,27 +2,92 @@ document.body.classList.add('js')
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v))
+}
+
 // 1. Opening scroll choreography:
-//    - 0.00 -> 0.06: "Hi, I am Sayam." alone
-//    - 0.06 -> 0.38: B&W sketched dino runs fast from left to center; role line appears
-//    - 0.38 -> 0.56: Dino stops at center watching user (and blinks)
-//    - 0.56 -> 0.94: Dino continues running off right; text glides upward, shrinks, and vanishes
+//    - 0.00 -> 0.04: "Hi, I am Sayam." alone, dino hidden
+//    - 0.04 -> 0.36: Dino runs fast across full-width road to center; role & IITM line appear
+//    - 0.36 -> 0.56: Dino stops at center watching & double/fast blinking
+//    - 0.56 -> 0.94: Dino sprints off right; text rises, scales down, and vanishes
 const openingTrack = document.querySelector('#opening')
 const openingCopy = document.querySelector('#opening-copy')
 const heroRole = document.querySelector('#hero-role')
 const dino = document.querySelector('#dino-runner')
 const roadStage = document.querySelector('.road-stage')
 
-let rafId = 0
+// 2. Journey scroll choreography (dino walks & turns along SVG path across 4 steps)
+const journeySection = document.querySelector('#journey')
+const journeyBoard = document.querySelector('#journey-board')
+const journeyDino = document.querySelector('#journey-dino')
+const journeyOrient = document.querySelector('#journey-dino-orient')
+const desktopSvg = document.querySelector('#journey-svg-desktop')
+const desktopPath = document.querySelector('#journey-path-desktop')
+const desktopArrows = document.querySelector('#journey-arrows-desktop')
+const mobilePath = document.querySelector('#journey-motion-mobile')
+const journeySteps = [...document.querySelectorAll('.j-step')]
 
-function clamp(v, min, max) {
-  return Math.max(min, Math.min(max, v))
+let rafId = 0
+let desktopMilestones = [0, 0.28, 0.65, 1]
+
+function layoutJourneyDesktopPath() {
+  if (!journeyBoard || !desktopSvg || window.innerWidth <= 960) return
+  const bw = journeyBoard.clientWidth
+  const bh = journeyBoard.clientHeight
+  desktopSvg.setAttribute('viewBox', `0 0 ${bw} ${bh}`)
+
+  const boxes = journeySteps.map(el => ({
+    l: el.offsetLeft,
+    r: el.offsetLeft + el.offsetWidth,
+    t: el.offsetTop,
+    b: el.offsetTop + el.offsetHeight,
+    cy: el.offsetTop + el.offsetHeight * 0.5
+  }))
+
+  // Route strictly through the open center corridor so dino never overlaps any card
+  const pad = 42
+  const r = 16
+  const xLeft = Math.max(boxes[0].r, boxes[2].r) + pad
+  const xRight = Math.min(boxes[1].l, boxes[3].l) - pad
+  const xMid = Math.round((xLeft + xRight) * 0.5)
+
+  const y1 = Math.round(boxes[0].cy)
+  const y2 = Math.round(boxes[1].cy)
+  const yLane = Math.round((boxes[1].b + boxes[2].t) * 0.5)
+  const y3 = Math.round(boxes[2].cy)
+  const y4 = Math.round(boxes[3].cy)
+
+  // Continuous path in open corridor:
+  // Start outside Step 1 -> right to xMid -> down to y2 -> right to Step 2 edge ->
+  // down outside Step 2 to yLane (or straight down xRight to y3 if y2 < y3) ->
+  // left across open corridor to Step 3 edge -> down outside Step 3 to y4 -> right to Step 4 edge
+  const d = [
+    `M ${xLeft} ${y1}`,
+    `H ${xMid - r} Q ${xMid} ${y1} ${xMid} ${y1 + r}`,
+    `V ${y2 - r} Q ${xMid} ${y2} ${xMid + r} ${y2}`,
+    `H ${xRight - r} Q ${xRight} ${y2} ${xRight} ${y2 + r}`,
+    `V ${y3 - r} Q ${xRight} ${y3} ${xRight - r} ${y3}`,
+    `H ${xLeft + r} Q ${xLeft} ${y3} ${xLeft} ${y3 + r}`,
+    `V ${y4 - r} Q ${xLeft} ${y4} ${xLeft + r} ${y4}`,
+    `H ${xRight}`
+  ].join(' ')
+
+  desktopPath.setAttribute('d', d)
+
+  // Small chevron arrows pointing at Step 2, Step 3, and Step 4
+  const arrows = [
+    `M ${xRight - 10} ${y2 - 6} L ${xRight} ${y2} L ${xRight - 10} ${y2 + 6}`,
+    `M ${xLeft + 10} ${y3 - 6} L ${xLeft} ${y3} L ${xLeft + 10} ${y3 + 6}`,
+    `M ${xRight - 10} ${y4 - 6} L ${xRight} ${y4} L ${xRight - 10} ${y4 + 6}`
+  ].join(' ')
+  desktopArrows.setAttribute('d', arrows)
+
+  // Approximate progress fractions where dino reaches Step 2, Step 3, Step 4
+  desktopMilestones = [0, 0.34, 0.68, 0.96]
 }
 
 function updateOpening() {
-  rafId = 0
-  if (reducedMotion) return
-
   const rect = openingTrack.getBoundingClientRect()
   const scrollable = Math.max(1, openingTrack.offsetHeight - window.innerHeight)
   const p = clamp(-rect.top / scrollable, 0, 1)
@@ -31,18 +96,17 @@ function updateOpening() {
   const dinoW = dino.offsetWidth || 98
   const centerPos = (stageW - dinoW) * 0.5
 
-  // Road + Dino animation
-  if (p < 0.05) {
+  if (p < 0.04) {
     dino.style.opacity = '0'
     dino.dataset.pose = 'hidden'
     dino.dataset.stride = 'stand'
-  } else if (p < 0.38) {
-    const runT = (p - 0.05) / 0.33
+  } else if (p < 0.36) {
+    const runT = (p - 0.04) / 0.32
     const x = -dinoW + runT * (centerPos + dinoW)
-    dino.style.opacity = String(clamp(runT * 4, 0, 1))
+    dino.style.opacity = String(clamp(runT * 5, 0, 1))
     dino.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`
     dino.dataset.pose = 'running'
-    dino.dataset.stride = Math.floor(p * 110) % 2 === 0 ? 'a' : 'b'
+    dino.dataset.stride = Math.floor(p * 190) % 2 === 0 ? 'a' : 'b'
   } else if (p < 0.56) {
     dino.style.opacity = '1'
     dino.style.transform = `translate3d(${centerPos.toFixed(1)}px, 0, 0)`
@@ -54,13 +118,11 @@ function updateOpening() {
     dino.style.opacity = String(clamp(1 - (exitT - 0.8) * 5, 0, 1))
     dino.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`
     dino.dataset.pose = 'running'
-    dino.dataset.stride = Math.floor(p * 120) % 2 === 0 ? 'a' : 'b'
+    dino.dataset.stride = Math.floor(p * 195) % 2 === 0 ? 'a' : 'b'
   }
 
-  // Subtitle reveal once dino starts crossing toward center
-  heroRole.classList.toggle('is-visible', p >= 0.24)
+  heroRole.classList.toggle('is-visible', p >= 0.22)
 
-  // Center text rises, scales down, and fades out after watching pause
   if (p <= 0.56) {
     openingCopy.style.transform = 'translate3d(0, 0, 0) scale(1)'
     openingCopy.style.opacity = '1'
@@ -74,17 +136,73 @@ function updateOpening() {
   }
 }
 
-function scheduleOpening() {
-  if (!rafId) rafId = requestAnimationFrame(updateOpening)
+function updateJourney() {
+  if (!journeyBoard || !journeyDino) return
+  const isMobile = window.innerWidth <= 960
+  const svgPath = isMobile ? mobilePath : desktopPath
+  if (!isMobile && !desktopPath.getAttribute('d')) layoutJourneyDesktopPath()
+  const svgEl = svgPath.closest('svg')
+  const vb = svgEl.viewBox.baseVal
+
+  const bRect = journeyBoard.getBoundingClientRect()
+  const vh = window.innerHeight
+  const p = clamp((vh * 0.72 - bRect.top) / Math.max(1, bRect.height * 0.85), 0, 1)
+
+  const totalLen = svgPath.getTotalLength()
+  if (!totalLen) return
+  const dist = p * totalLen
+  const pt = svgPath.getPointAtLength(dist)
+  const ptNext = svgPath.getPointAtLength(Math.min(totalLen, dist + 6))
+  const ptPrev = svgPath.getPointAtLength(Math.max(0, dist - 6))
+
+  const sx = (isMobile ? 88 : bRect.width) / (vb.width || bRect.width)
+  const sy = bRect.height / (vb.height || bRect.height)
+  const px = pt.x * sx
+  const py = pt.y * sy
+
+  journeyDino.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`
+
+  const dx = ptNext.x - ptPrev.x
+  const dy = ptNext.y - ptPrev.y
+  if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+    const facingLeft = !isMobile && p > 0.34 && p < 0.68
+    journeyOrient.style.transform = facingLeft ? 'scaleX(-1) rotate(90deg)' : 'rotate(90deg)'
+  } else if (dx < -0.5) {
+    journeyOrient.style.transform = 'scaleX(-1)'
+  } else {
+    journeyOrient.style.transform = 'scaleX(1)'
+  }
+
+  journeyDino.dataset.stride = Math.floor(p * 36) % 2 === 0 ? 'a' : 'b'
+
+  const thresholds = isMobile ? [0, 0.25, 0.56, 0.88] : desktopMilestones
+  journeySteps.forEach((step, idx) => {
+    step.classList.toggle('is-reached', p >= thresholds[idx])
+  })
+}
+
+function updateScrollAnimations() {
+  rafId = 0
+  if (reducedMotion) return
+  updateOpening()
+  updateJourney()
+}
+
+function scheduleUpdate() {
+  if (!rafId) rafId = requestAnimationFrame(updateScrollAnimations)
 }
 
 if (!reducedMotion) {
-  updateOpening()
-  window.addEventListener('scroll', scheduleOpening, { passive: true })
-  window.addEventListener('resize', scheduleOpening, { passive: true })
+  layoutJourneyDesktopPath()
+  updateScrollAnimations()
+  window.addEventListener('scroll', scheduleUpdate, { passive: true })
+  window.addEventListener('resize', () => {
+    layoutJourneyDesktopPath()
+    scheduleUpdate()
+  }, { passive: true })
 }
 
-// 2. Scroll-triggered chapter color shifts + section reveals
+// 3. Scroll-triggered chapter color shifts + section reveals
 const chapters = [...document.querySelectorAll('.chapter')]
 function syncChapterColor() {
   const probe = window.innerHeight * 0.45
@@ -120,7 +238,7 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   for (const el of revealTargets) el.classList.add('is-in')
 }
 
-// 3. Copy IITM email button
+// 4. Copy IITM email button
 const copyBtn = document.querySelector('.copy-btn')
 if (copyBtn) {
   copyBtn.onclick = async () => {
@@ -135,7 +253,7 @@ if (copyBtn) {
   }
 }
 
-// 4. Direct Gmail web compose redirect with pre-filled To, Subject, and Body
+// 5. Direct Gmail web compose redirect with pre-filled To, Subject, and Body
 const gmailForm = document.querySelector('#gmail-form')
 if (gmailForm) {
   gmailForm.onsubmit = event => {
@@ -153,7 +271,7 @@ if (gmailForm) {
   }
 }
 
-// 5. Project screenshot switchers & modal viewer
+// 6. Project screenshot switchers & modal viewer
 const dialog = document.querySelector('dialog')
 const viewer = dialog.querySelector('.viewer')
 let changeScreen
@@ -173,7 +291,7 @@ dialog.onclick = event => {
       event.clientY < rect.top || event.clientY > rect.bottom) dialog.close()
 }
 
-for (const project of document.querySelectorAll('article')) {
+for (const project of document.querySelectorAll('article.case')) {
   const title = project.querySelector('h3').textContent
   const shot = project.querySelector('.shot')
   const image = shot.querySelector('img')

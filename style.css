@@ -5,7 +5,7 @@
   font-display: swap;
 }
 
-/* Three rare, non-AI chapter surfaces (never dark black, never whitish, never green or purple):
+/* Three rare, non-AI chapter surfaces:
    1. Mineral Stone (#d4cfc5) + Prussian Ink (#152232) + Signal Vermilion (#9a230e)
    2. Deep Prussian (#152232) + Warm Stone (#e6e1d7) + Copper Amber (#e5884a)
    3. Deep Oxblood (#38161a) + Warm Stone (#e6e1d7) + Warm Ochre (#e5a957) */
@@ -185,7 +185,7 @@ svg {
 /* Chapter 1: Opening scroll-choreographed stage */
 .opening-track {
   position: relative;
-  height: 270svh;
+  height: 235svh;
 }
 
 .opening-sticky {
@@ -216,16 +216,27 @@ svg {
 
 .hero-role {
   margin-top: 22px;
-  font-size: clamp(1.125rem, 1.8vw, 1.45rem);
-  color: var(--ink-muted);
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 320ms var(--ease), transform 320ms var(--ease);
+  transition: opacity 260ms var(--ease), transform 260ms var(--ease);
 }
 
 .hero-role.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.hero-role p {
+  font-size: clamp(1.15rem, 1.9vw, 1.48rem);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hero-role .hero-sub {
+  margin-top: 8px;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+  font-weight: 400;
 }
 
 /* Sketched Chrome-style dino on full-width hand-drawn road */
@@ -299,7 +310,7 @@ svg {
 
 .dino-blink {
   stroke: currentColor;
-  stroke-width: 2.5;
+  stroke-width: 2.6;
   opacity: 0;
 }
 
@@ -310,46 +321,154 @@ svg {
 }
 
 /* Multi-frame gait controlled by data-stride attribute */
-.dino-runner[data-stride="a"] .leg-a {
+.dino-runner[data-stride="a"] .leg-a,
+.dino-walker[data-stride="a"] .leg-a {
   transform: translateY(-4px);
 }
-.dino-runner[data-stride="b"] .leg-b {
+.dino-runner[data-stride="b"] .leg-b,
+.dino-walker[data-stride="b"] .leg-b {
   transform: translateY(-4px);
 }
 
-/* Stopped in the middle watching user with expressive CSS blink */
+/* Stopped in the middle watching user with crisp faster blink */
 .dino-runner[data-pose="watching"] .dino-body {
   transform: rotate(-3deg);
   transform-origin: 28px 36px;
 }
 
 .dino-runner[data-pose="watching"] .dino-eye {
-  animation: eye-open 2.1s step-end 0.25s infinite;
+  animation: eye-open 1.15s step-end 0.1s infinite;
 }
 
 .dino-runner[data-pose="watching"] .dino-blink {
-  animation: eye-shut 2.1s step-end 0.25s infinite;
+  animation: eye-shut 1.15s step-end 0.1s infinite;
 }
 
 @keyframes eye-open {
   0%, 100% { opacity: 1; }
-  12%, 22% { opacity: 0; }
+  18%, 32% { opacity: 0; }
 }
 
 @keyframes eye-shut {
   0%, 100% { opacity: 0; }
-  12%, 22% { opacity: 1; }
+  18%, 32% { opacity: 1; }
 }
 
-/* Chapter 2: What I want */
+/* Chapter 2: My Journey (staggered path + turning dino walker) */
 .chapter {
   padding: clamp(72px, 10vw, 128px) 0;
 }
 
-#intent {
+#journey {
   min-height: 92svh;
   display: grid;
   align-items: center;
+}
+
+.journey-board {
+  position: relative;
+  width: 100%;
+  height: 620px;
+}
+
+.journey-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.journey-svg-mobile {
+  display: none;
+}
+
+.j-track {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2.2;
+  stroke-dasharray: 6 6;
+}
+
+.j-motion {
+  fill: none;
+  stroke: none;
+}
+
+.j-arrow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+
+.dino-walker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 66px;
+  height: 56px;
+  margin: -28px 0 0 -33px;
+  color: var(--ink);
+  pointer-events: none;
+  z-index: 4;
+  will-change: transform;
+}
+
+.dino-orient {
+  width: 100%;
+  height: 100%;
+  transition: transform 140ms var(--ease);
+}
+
+.j-step {
+  position: absolute;
+  width: clamp(270px, 29vw, 330px);
+  padding: 18px 20px;
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  z-index: 2;
+  transition: border-color 260ms var(--ease), background-color 260ms var(--ease);
+}
+
+.j-step.is-reached {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.j-step-1 { top: 0; left: 0; }
+.j-step-2 { top: 96px; right: 0; }
+.j-step-3 { top: 286px; left: 0; }
+.j-step-4 { bottom: 0; right: 0; }
+
+.j-year {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.j-step h3 {
+  font-size: var(--text-body);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.j-step p {
+  font-size: var(--text-sm);
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+/* Chapter 5: What I am looking for (above Contact) */
+#intent {
+  min-height: 76svh;
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
 }
 
 .intent-inner {
@@ -357,18 +476,18 @@ svg {
 }
 
 .intent-inner h2 {
-  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
   margin-bottom: 20px;
 }
 
 .intent-copy {
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-  line-height: 1.4;
+  font-size: clamp(1.2rem, 2.1vw, 1.6rem);
+  line-height: 1.45;
   color: var(--ink);
-  max-width: 44ch;
+  max-width: 52ch;
 }
 
-/* Reveal helper (visible by default under no-js; animated only when .js is on body) */
+/* Reveal helper */
 .reveal-block {
   transition: opacity 480ms var(--ease), transform 480ms var(--ease);
 }
@@ -552,6 +671,12 @@ svg {
 }
 
 /* Chapter 4: Academics & Skills */
+#academics {
+  min-height: 92svh;
+  display: grid;
+  align-items: center;
+}
+
 .acad-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -659,7 +784,7 @@ svg {
   color: var(--accent);
 }
 
-/* Chapter 5: Contact & Direct Gmail Composer */
+/* Chapter 6: Contact & Direct Gmail Composer */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -752,7 +877,7 @@ svg {
   justify-self: start;
 }
 
-/* Chapter 6: Closing Recruiter Note & Mini Dino */
+/* Chapter 7: Closing Recruiter Note & Mini Dino */
 .closing-chapter {
   border-top: 1px solid var(--rule);
   padding: clamp(56px, 8vw, 96px) 0 clamp(64px, 9vw, 112px);
@@ -873,6 +998,34 @@ html:has(dialog[open]) {
   .case-flip .case-media {
     order: 2;
   }
+
+  .journey-board {
+    height: auto;
+    display: grid;
+    gap: 20px;
+    padding-left: 88px;
+  }
+
+  .journey-svg-desktop {
+    display: none;
+  }
+
+  .journey-svg-mobile {
+    display: block;
+    width: 88px;
+    height: 100%;
+  }
+
+  .dino-walker {
+    width: 52px;
+    height: 44px;
+    margin: -22px 0 0 -26px;
+  }
+
+  .j-step {
+    position: static;
+    width: 100%;
+  }
 }
 
 @media (max-width: 720px) {
@@ -926,6 +1079,10 @@ html:has(dialog[open]) {
     opacity: 1;
     left: 50%;
     transform: translateX(-50%);
+  }
+
+  .dino-walker {
+    display: none;
   }
 
   .js .reveal-block {
