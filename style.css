@@ -10,6 +10,7 @@
    2. Deep Prussian (#152232) + Warm Stone (#e6e1d7) + Copper Amber (#e5884a)
    3. Deep Oxblood (#38161a) + Warm Stone (#e6e1d7) + Warm Ochre (#e5a957) */
 :root {
+  color-scheme: light;
   --paper: #d4cfc5;
   --surface: #c6c0b5;
   --ink: #152232;
