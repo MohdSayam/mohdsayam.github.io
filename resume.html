@@ -3,71 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mohd Sayam’s full-stack developer résumé. Explore CareerBridge and PetStuff, technical skills and education at IIT Madras.">
-<title>Mohd Sayam | Full-Stack Developer | Résumé</title>
+<meta name="description" content="Mohd Sayam, full-stack developer. Resume covering education at IIT Madras, CareerBridge, PetStuff, and technical skills.">
+<title>Mohd Sayam | Full-Stack Developer | Resume</title>
 <link rel="icon" href="assets/mark.svg">
-<script src="theme.js"></script>
 <link rel="stylesheet" href="resume.css">
 </head>
 <body>
-<nav aria-label="Résumé navigation"><a href="index.html">← Portfolio</a><a href="Mohd-Sayam-Resume.pdf" download>Download PDF ↓</a></nav>
+<nav aria-label="Resume navigation"><a href="index.html">Portfolio</a><a href="Mohd-Sayam-Resume.pdf" download>Download PDF</a></nav>
 <main>
 <header>
+<div class="header-main">
 <h1>Mohd Sayam</h1>
-<p class="role">Full-Stack Developer <span>Seeking an internship</span></p>
+<p class="role">Full-Stack Developer</p>
+</div>
+<div class="header-meta">
 <p>Najibabad, Uttar Pradesh, India · Open to relocation · Available within 15 days</p>
 <p class="links">
 <a href="https://mohdsayam.github.io/">mohdsayam.github.io</a>
+<a href="mailto:24f2007156@ds.study.iitm.ac.in">24f2007156@ds.study.iitm.ac.in</a>
 <a href="mailto:sayamansari78300@gmail.com">sayamansari78300@gmail.com</a>
 <a href="https://github.com/MohdSayam">GitHub</a>
 <a href="https://www.linkedin.com/in/mohd-sayam-b29106322/">LinkedIn</a>
 </p>
+</div>
 </header>
+
 <section>
 <h2>Education</h2>
-<h3>IIT Madras <span>2024 – Present</span></h3>
-<p>Data Science and Applications · BSc expected 2027 · BS expected 2028 · <strong>CGPA 8.03/10</strong></p>
-<p><a href="https://drive.google.com/file/d/1LQrbqoFW3RecD3dxfcMa9It8DMFFH0Q_/view">Diploma in Programming</a> · Completed</p>
+<div class="row-head">
+<h3>Indian Institute of Technology Madras</h3>
+<span>2024 - Present</span>
+</div>
+<p class="subline">B.S. in Data Science and Applications · BSc expected 2027 · BS expected 2028 · <strong>CGPA 8.03 / 10</strong></p>
+<p class="subline"><a href="https://drive.google.com/file/d/1LQrbqoFW3RecD3dxfcMa9It8DMFFH0Q_/view">Diploma in Programming</a> completed</p>
 </section>
+
 <section>
-<h2>Selected projects</h2>
+<h2>Projects</h2>
 <article>
+<div class="row-head">
 <h3>CareerBridge <span>Campus placement portal</span></h3>
-<div class="meta"><span>Solo academic project · Grade S</span>
-<div class="links"><a href="https://frontend-zeta-opal-iuysvy4bmk.vercel.app/">Live demo</a><a href="https://github.com/MohdSayam/CareerBridge">Source code</a></div></div>
-<p class="summary">Built a shared portal where students track applications, recruiters shortlist candidates and placement staff monitor offers.</p>
+<div class="links"><a href="https://frontend-zeta-opal-iuysvy4bmk.vercel.app/">Live demo</a><a href="https://github.com/MohdSayam/CareerBridge">Source code</a></div>
+</div>
+<p class="meta">Solo academic project · Grade S · Python, Flask, Vue.js, PostgreSQL, Celery, Redis</p>
 <ul>
-<li>Connected three role-specific Vue.js dashboards to a Flask REST API and a shared PostgreSQL database so each group can follow the same application from submission to offer.</li>
-<li>Used Celery and Redis to send interview reminders, generate monthly reports and export application records in the background.</li>
-<li>Added live video interviews so students and recruiters can meet directly in the portal.</li>
+<li>Built separate dashboards for students, recruiters, and placement staff connected to a shared REST API and PostgreSQL database.</li>
+<li>Added application tracking, candidate shortlisting, interview scheduling, and background reminders.</li>
 </ul>
 </article>
+
 <article>
-<h3>PetStuff <span>Multi-vendor marketplace for pet supplies</span></h3>
-<div class="meta"><span>Solo personal project</span>
-<div class="links"><a href="https://petstuff-a-pet-stuff-fullstack-ecom.vercel.app/">Live demo</a><a href="https://youtu.be/V12FLbvmKPc">Video</a><a href="https://github.com/MohdSayam/petstuff---a-pet-stuff-fullstack-ecommerce--">Source code</a></div></div>
-<p class="summary">Pet owners can search across stores in one place. Each seller has a separate dashboard to manage products, inventory and orders.</p>
+<div class="row-head">
+<h3>PetStuff <span>Full-stack e-commerce platform</span></h3>
+<div class="links"><a href="https://petstuff-a-pet-stuff-fullstack-ecom.vercel.app/">Live demo</a><a href="https://youtu.be/V12FLbvmKPc">Video</a><a href="https://github.com/MohdSayam/petstuff---a-pet-stuff-fullstack-ecommerce--">Source code</a></div>
+</div>
+<p class="meta">Solo personal project · MongoDB, Express, React, Node.js, Tailwind CSS</p>
 <ul>
-<li>Built a React storefront with keyword search and filters for pet type, category and price. Saved carts in local storage so shoppers can return without losing their selections.</li>
-<li>Implemented checkout in Node.js and Express using a MongoDB transaction. If any item is unavailable, the order fails and all stock deductions roll back.</li>
-<li>Used MongoDB aggregation and Recharts to display monthly sales by store and flag products with five or fewer units in stock.</li>
+<li>Built a responsive storefront for pet owners with product search, category filtering, persistent cart, and user authentication.</li>
+<li>Built a seller and admin dashboard to manage products, inventory, and store orders.</li>
 </ul>
 </article>
 </section>
+
 <section class="skills">
 <h2>Technical skills</h2>
-<p><strong>Languages</strong> Python, JavaScript, SQL, HTML, CSS</p>
-<p><strong>Web development</strong> Flask, Vue.js, React, Node.js, Express, Tailwind CSS, REST APIs</p>
-<p><strong>Data and tools</strong> PostgreSQL, MongoDB, Redis, Celery, Git, GitHub, Docker, Postman</p>
+<div class="skill-row"><strong>Backend</strong><span>Python, Flask, Node.js, Express, REST APIs, Celery, Redis</span></div>
+<div class="skill-row"><strong>Frontend</strong><span>React, Vue.js, Redux, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS</span></div>
+<div class="skill-row"><strong>Databases &amp; tools</strong><span>PostgreSQL, MongoDB, MySQL, Docker, Git, GitHub, Postman</span></div>
 </section>
+
 <section>
 <h2>Certificates</h2>
-<p><a href="https://drive.google.com/file/d/18L15gkOPdmFH8NNuWyRQMGwgbfZ3KsM_/view">Foundation in Data Science and Programming</a> · IIT Madras</p>
-<p><a href="https://drive.google.com/file/d/1gkINyL2fyF2HzjDwTxg164nE5vrhBIK1/view">Cyber Security and Privacy</a> · NPTEL, IIT Madras</p>
-<p><a href="https://drive.google.com/file/d/1AVjkMEOsKuXpiU5Pn-1fq0YPhxCAmKQb/view">The Complete Web Development Bootcamp</a> · Udemy</p>
+<div class="cert-grid">
+<a href="https://drive.google.com/file/d/18L15gkOPdmFH8NNuWyRQMGwgbfZ3KsM_/view">Foundation in Data Science and Programming — IIT Madras</a>
+<a href="https://drive.google.com/file/d/1gkINyL2fyF2HzjDwTxg164nE5vrhBIK1/view">Cyber Security and Privacy — NPTEL, IIT Madras</a>
+<a href="https://drive.google.com/file/d/1AVjkMEOsKuXpiU5Pn-1fq0YPhxCAmKQb/view">The Complete Web Development Bootcamp — Udemy</a>
+</div>
 </section>
-<section><h2>Languages</h2>
-<p>Hindi and Urdu (native) · English (fluent) · Arabic (literate)</p></section>
+
+<section>
+<h2>Languages</h2>
+<p class="subline">Hindi and Urdu (native) · English (fluent) · Arabic (literate)</p>
+</section>
 </main>
 </body>
 </html>

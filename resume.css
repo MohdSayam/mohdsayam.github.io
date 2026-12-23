@@ -1,97 +1,333 @@
 @font-face {
-  font-family: DM;
+  font-family: "DM Sans";
   src: url(assets/fonts/dm-sans.woff2) format("woff2");
   font-weight: 100 1000;
   font-display: swap;
 }
-* { box-sizing: border-box }
+
+* {
+  box-sizing: border-box;
+}
+
 :root {
-  --ink: #16231e;
-  --accent: #006454;
-  --muted: #394e47;
-  --line: #a6c4bd;
-  --page: white;
-  --bg: #f6f7f4;
+  --ink: #152232;
+  --accent: #9a230e;
+  --muted: #2c3948;
+  --line: #b2aca0;
+  --page: #d4cfc5;
+  --bg: #c6c0b5;
 }
-body { margin: 0; font: 16px/1.5 DM, Arial, sans-serif; color: var(--ink); background: var(--bg) }
-main, nav { max-width: 860px; margin: auto; padding: clamp(20px,5vw,52px) }
-nav, .meta, .links, .role, h3 {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  justify-content: space-between; gap: 4px 16px;
+
+body {
+  margin: 0;
+  font: 16px/1.52 "DM Sans", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
 }
-nav { padding-block: 10px; font-weight: 700 }
-nav a { padding-block: 12px }
-main { background: var(--page) }
-a { color: var(--accent); text-underline-offset: .16em }
-a:hover { text-decoration-thickness: 2px }
-h1, h3, p, ul { margin: 0 }
-h1 { font-size: 2.35em; letter-spacing: -.045em; line-height: 1.08 }
-.role { font-size: 1.23em; color: var(--accent); font-weight: 680; margin: .2em 0 .35em }
-.role span { font-size: .8em; font-weight: 550 }
-.links { justify-content: flex-start; font-weight: 600; gap: .35em 1.25em }
-header .links { margin-top: .4em }
+
+nav,
+main {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px clamp(20px, 5vw, 48px);
+  font-weight: 600;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 8px;
+}
+
+main {
+  background: var(--page);
+  padding: clamp(24px, 5vw, 48px);
+  margin-bottom: 40px;
+  border: 1px solid var(--line);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+header {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.header-main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.role {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.header-meta {
+  margin-top: 8px;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+section {
+  margin-top: 22px;
+}
+
 h2 {
-  color: var(--accent); font-size: 1.18em; line-height: 1.25;
-  border-bottom: 1px solid var(--line); padding-bottom: .23em; margin: 1.35em 0 .55em;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
 }
-h3 { font-size: 1.1em; line-height: 1.3; margin-bottom: .15em }
-h3 span, .meta { font-size: .94em; color: var(--muted); font-weight: 500 }
-article h3 { justify-content: flex-start; gap: 0 .65em; font-size: 1.27em }
-article h3 span { font-size: .82em }
-article + article { margin-top: 1.15em }
-.summary { margin: .45em 0 .25em }
-.skills strong { margin-right: .42em }
-li::marker { color: var(--accent) }
-ul { padding-left: 1.18em }
-li { margin-top: .24em; padding-left: .12em }
-@media screen {
-  :root { color-scheme: light dark; --bg: light-dark(#f6f7f4,#101715); --page: light-dark(#fff,#1c2926);
-    --ink: light-dark(#16231e,#edf5ee); --accent: light-dark(#006454,#83dfc2);
-    --muted: light-dark(#394e47,#bfd2ca); --line: light-dark(#a6c4bd,#4b635b) }
-  :root[data-theme=dark] { color-scheme: dark }
-  :root[data-theme=light] { color-scheme: light }
-  article + article { border-top: 1px solid var(--line); padding-top: 1.25em }
-  section > p + p { margin-top: .38em }
+
+.row-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
 }
-@media screen and (max-width: 580px) {
-  .role, article h3 { display: grid; gap: .1em }
-  .links a { padding-block: .45em }
-  header .links a:nth-child(-n+2) { flex-basis: 100% }
-  .meta { display: block }
-  .skills strong { display: block }
-  .summary { margin-top: .25em }
-  li { margin-top: .48em }
+
+.row-head span,
+.meta {
+  font-size: 0.92rem;
+  color: var(--muted);
 }
-@page { size: A4; margin: 15mm 17mm }
+
+h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+h3 span {
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.subline {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+article + article {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.meta {
+  margin-top: 3px;
+}
+
+ul {
+  margin-top: 6px;
+  padding-left: 18px;
+}
+
+li {
+  margin-top: 4px;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.cert-grid {
+  display: grid;
+  gap: 5px;
+}
+
+@media screen and (max-width: 600px) {
+  .skill-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+/* Strictly black and grey professional A4 print / PDF */
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
 @media print {
   :root {
-    color-scheme: light;
-    --ink: #000;
-    --accent: #000;
-    --muted: #333;
-    --line: #777;
-    --page: #fff;
-    --bg: #fff;
+    --ink: #111111;
+    --accent: #111111;
+    --muted: #4a4a4a;
+    --line: #c8c8c8;
+    --page: #ffffff;
+    --bg: #ffffff;
   }
-  body { font: 11pt/1.39 Arial, "Liberation Sans", sans-serif }
-  main { max-width: none; padding: 0 }
-  nav { display: none }
-  header { text-align: center }
-  h1 { font-size: 23pt; letter-spacing: normal }
-  .role, header .links { justify-content: center }
-  .role { margin: 3pt 0; gap: 0; font-size: 12pt; font-weight: bold }
-  .role span { border-left: 1px solid var(--line); margin-left: 9pt; padding-left: 9pt; font-size: 11pt; font-weight: normal }
-  .links { font-size: 10.5pt; gap: 12pt; font-weight: normal }
-  header .links { margin-top: 3pt }
-  a { text-decoration-thickness: .5pt; text-underline-offset: 1.5pt }
-  h2 { font-size: 12pt; text-transform: uppercase; margin: 12pt 0 6pt; padding-bottom: 2pt; border-width: .65pt }
-  h3, article h3 { font-size: 12pt; margin: 0; gap: 8pt }
-  h3 span, article h3 span { font-weight: normal; font-size: 11pt }
-  .meta { font-size: 10.5pt; font-weight: normal; margin-top: 1pt }
-  article { break-inside: avoid }
-  article + article { margin-top: 12pt }
-  .summary { margin: 4pt 0 0 }
-  ul { padding-left: 14pt }
-  li { padding-left: 2pt; margin-top: 3pt }
-  .skills strong { display: inline-block; width: 105pt; margin-right: 0 }
+
+  body {
+    background: #ffffff;
+    color: #111111;
+    font: 10pt/1.42 "DM Sans", Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  nav {
+    display: none;
+  }
+
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #ffffff;
+  }
+
+  a {
+    color: #111111;
+    text-decoration: none;
+    border-bottom: 0.5pt solid #888888;
+  }
+
+  header {
+    padding-bottom: 11pt;
+    border-bottom: 1.5pt solid #111111;
+  }
+
+  h1 {
+    font-size: 22pt;
+    color: #111111;
+  }
+
+  .role {
+    font-size: 11.5pt;
+    color: #4a4a4a;
+  }
+
+  .header-meta {
+    margin-top: 5pt;
+    font-size: 9.2pt;
+    color: #4a4a4a;
+  }
+
+  .links {
+    gap: 3pt 11pt;
+    margin-top: 4pt;
+    font-size: 9pt;
+  }
+
+  section {
+    margin-top: 14pt;
+  }
+
+  h2 {
+    font-size: 9.5pt;
+    color: #111111;
+    letter-spacing: 0.08em;
+    border-bottom: 0.75pt solid #b5b5b5;
+    padding-bottom: 3pt;
+    margin-bottom: 7pt;
+  }
+
+  h3 {
+    font-size: 10.8pt;
+    color: #111111;
+  }
+
+  h3 span,
+  .row-head span,
+  .meta,
+  .subline {
+    font-size: 9.5pt;
+    color: #4a4a4a;
+  }
+
+  article {
+    break-inside: avoid;
+  }
+
+  article + article {
+    margin-top: 10pt;
+    padding-top: 10pt;
+    border-top: 0.5pt solid #d8d8d8;
+  }
+
+  .meta {
+    margin-top: 2pt;
+  }
+
+  ul {
+    margin-top: 4pt;
+    padding-left: 14pt;
+  }
+
+  li {
+    margin-top: 2.5pt;
+    color: #222222;
+  }
+
+  li::marker {
+    color: #666666;
+  }
+
+  .skill-row {
+    grid-template-columns: 112pt 1fr;
+    gap: 8pt;
+    padding: 2pt 0;
+    font-size: 9.8pt;
+  }
+
+  .cert-grid {
+    gap: 3pt;
+    font-size: 9.8pt;
+  }
+
+  .cert-grid a {
+    border-bottom: 0;
+  }
 }
