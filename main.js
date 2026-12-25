@@ -14,6 +14,7 @@ function clamp(v, min, max) {
 const openingTrack = document.querySelector('#opening')
 const openingCopy = document.querySelector('#opening-copy')
 const heroRole = document.querySelector('#hero-role')
+const scrollCue = document.querySelector('#scroll-cue')
 const dino = document.querySelector('#dino-runner')
 const roadStage = document.querySelector('.road-stage')
 
@@ -122,6 +123,7 @@ function updateOpening() {
   }
 
   heroRole.classList.toggle('is-visible', p >= 0.22)
+  if (scrollCue) scrollCue.classList.toggle('is-hidden', p >= 0.04)
 
   if (p <= 0.56) {
     openingCopy.style.transform = 'translate3d(0, 0, 0) scale(1)'
@@ -200,6 +202,14 @@ if (!reducedMotion) {
     layoutJourneyDesktopPath()
     scheduleUpdate()
   }, { passive: true })
+
+  if (scrollCue) {
+    scrollCue.onclick = event => {
+      event.preventDefault()
+      const scrollable = Math.max(1, openingTrack.offsetHeight - window.innerHeight)
+      window.scrollTo({ top: Math.round(scrollable * 0.46), behavior: 'smooth' })
+    }
+  }
 }
 
 // 3. Scroll-triggered chapter color shifts + section reveals
